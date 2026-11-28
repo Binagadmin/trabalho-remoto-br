@@ -11,6 +11,7 @@ export const GET: APIRoute = async () => {
     { loc: '/', lastmod: hoje },
     { loc: '/vagas/', lastmod: hoje },
     { loc: '/dicas/' },
+    { loc: '/calculadoras/salario-liquido/' },
     { loc: '/sobre/' },
     { loc: '/contato/' },
     { loc: '/politica-de-privacidade/' },

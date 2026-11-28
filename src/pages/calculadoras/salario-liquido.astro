@@ -1,0 +1,275 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { TABELAS } from '../../lib/tabelas';
+import { brl, calcularSalarioLiquido } from '../../lib/salario';
+
+const { ano, atualizadoEm, inss, ir } = TABELAS;
+
+const faixasInss = inss.faixas.map((f, i, arr) => ({
+  de: i === 0 ? 0 : arr[i - 1].ate + 0.01,
+  ate: f.ate,
+  aliquota: f.aliquota,
+}));
+
+const faixasIr = ir.faixas.map((f, i, arr) => ({
+  de: i === 0 ? 0 : arr[i - 1].ate + 0.01,
+  ate: f.ate,
+  aliquota: f.aliquota,
+  deduzir: f.deduzir,
+}));
+
+const pct = (n: number) => `${(n * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
+
+// Exemplos calculados com a mesma função da calculadora (nunca ficam fora de sincronia).
+const exemplos = [2500, 5000, 8000].map((bruto) => ({ bruto, r: calcularSalarioLiquido({ bruto }) }));
+
+const descricao = `Calcule seu salário líquido CLT em ${ano}: desconto do INSS, Imposto de Renda com a nova isenção até R$ 5 mil, dependentes e vale-transporte. Resultado na hora.`;
+---
+
+<Layout title={`Calculadora de salário líquido ${ano} (CLT)`} description={descricao}>
+  <article class="container container--estreito secao">
+    <nav class="migalhas" aria-label="Você está em">
+      <a href="/">Início</a> › Calculadoras › Salário líquido
+    </nav>
+
+    <h1>Calculadora de salário líquido {ano} (CLT)</h1>
+    <p class="muted">
+      Informe o salário bruto e veja quanto cai na conta depois dos descontos de INSS e Imposto de Renda.
+      O resultado aparece enquanto você digita, com as tabelas de {ano}.
+    </p>
+
+    <section class="card calc" aria-labelledby="calc-titulo">
+      <h2 id="calc-titulo" class="sr-only">Calculadora</h2>
+      <form class="calc__form" novalidate onsubmit="return false">
+        <div class="campo">
+          <label for="bruto">Salário bruto mensal (R$)</label>
+          <input id="bruto" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3.500,00" />
+        </div>
+        <div class="campo">
+          <label for="dependentes">Número de dependentes</label>
+          <input id="dependentes" type="number" min="0" max="20" step="1" value="0" inputmode="numeric" />
+        </div>
+        <div class="campo">
+          <label for="pensao">Pensão alimentícia paga (R$, opcional)</label>
+          <input id="pensao" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" />
+        </div>
+        <div class="campo">
+          <label for="outros">Outros descontos em folha (R$, opcional)</label>
+          <input id="outros" type="text" inputmode="decimal" autocomplete="off" placeholder="Plano de saúde, adiantamentos... 0,00" />
+        </div>
+        <label class="calc__check">
+          <input id="vt" type="checkbox" />
+          <span>Desconto de vale-transporte (6% do salário)</span>
+        </label>
+      </form>
+
+      <div class="calc__res" aria-live="polite">
+        <p id="res-vazio" class="muted">Digite o salário bruto para ver o resultado.</p>
+        <div id="res" hidden>
+          <p class="calc__liquido-rotulo">Salário líquido estimado</p>
+          <p class="calc__liquido" id="r-liquido">R$ 0,00</p>
+          <p class="muted small" id="r-pct"></p>
+          <dl class="calc__lista">
+            <div><dt>Salário bruto</dt><dd id="r-bruto"></dd></div>
+            <div><dt>INSS</dt><dd id="r-inss"></dd></div>
+            <div><dt>Imposto de Renda (IRRF)</dt><dd id="r-ir"></dd></div>
+            <div id="l-vt" hidden><dt>Vale-transporte</dt><dd id="r-vt"></dd></div>
+            <div id="l-outros" hidden><dt>Outros descontos</dt><dd id="r-outros"></dd></div>
+          </dl>
+          <p class="muted small" id="r-nota"></p>
+        </div>
+      </div>
+    </section>
+
+    <p class="aviso aviso--dica small" style="margin-top:1.25rem">
+      O cálculo é uma estimativa para empregados CLT. O valor exato aparece no holerite e pode mudar por
+      benefícios, descontos específicos da empresa e regras de convenção coletiva. Não substitui a orientação de um contador.
+    </p>
+
+    <AdSlot />
+
+    <div class="prose">
+      <h2>Como o INSS é descontado em {ano}</h2>
+      <p>
+        O INSS usa alíquotas progressivas: cada percentual vale apenas para a parte do salário que cabe dentro da faixa,
+        e não para o salário inteiro. O desconto para de crescer no teto de {brl(inss.teto)}.
+      </p>
+      <div class="tabela-rolavel">
+        <table class="tabela">
+          <thead><tr><th>Faixa do salário</th><th>Alíquota</th></tr></thead>
+          <tbody>
+            {faixasInss.map((f) => (
+              <tr><td>{f.de === 0 ? 'Até' : `De ${brl(f.de)} até`} {brl(f.ate)}</td><td>{pct(f.aliquota)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Como o Imposto de Renda é calculado em {ano}</h2>
+      <p>
+        O IRRF incide sobre a base de cálculo, que é o salário bruto menos o INSS e menos {brl(ir.dependente)} por dependente
+        (e a pensão alimentícia, se houver). Existe também o desconto simplificado de {brl(ir.simplificado)}, que substitui
+        essas deduções quando é mais vantajoso. A calculadora compara os dois e usa o que resulta em menos imposto.
+      </p>
+      <div class="tabela-rolavel">
+        <table class="tabela">
+          <thead><tr><th>Base de cálculo</th><th>Alíquota</th><th>Parcela a deduzir</th></tr></thead>
+          <tbody>
+            {faixasIr.map((f) => (
+              <tr>
+                <td>{f.de === 0 ? 'Até' : f.ate === Infinity ? 'Acima de' : 'De'} {f.ate === Infinity ? brl(f.de - 0.01) : f.de === 0 ? brl(f.ate) : `${brl(f.de)} até ${brl(f.ate)}`}</td>
+                <td>{f.aliquota === 0 ? 'Isento' : pct(f.aliquota)}</td>
+                <td>{brl(f.deduzir)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Desde janeiro de {ano}, a Lei nº 15.270/2025 criou uma redução que é aplicada depois desse cálculo: quem recebe
+        até {brl(ir.isencaoAte)} por mês fica sem imposto retido, e entre {brl(ir.isencaoAte)} e {brl(ir.reducaoAte)} o
+        desconto diminui aos poucos até acabar. Acima de {brl(ir.reducaoAte)} vale a tabela normal.
+      </p>
+    </div>
+
+    <AdSlot />
+
+    <div class="prose">
+      <h2>Exemplos de salário líquido</h2>
+      <p>Veja como ficam os descontos para três salários, sem dependentes e sem outros descontos:</p>
+      <div class="tabela-rolavel">
+        <table class="tabela">
+          <thead><tr><th>Salário bruto</th><th>INSS</th><th>IRRF</th><th>Líquido</th></tr></thead>
+          <tbody>
+            {exemplos.map(({ bruto, r }) => (
+              <tr><td>{brl(bruto)}</td><td>{brl(r.inss)}</td><td>{brl(r.ir)}</td><td><strong>{brl(r.liquido)}</strong></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Perguntas frequentes</h2>
+      <details class="faq">
+        <summary>Quem ganha até R$ 5.000 paga Imposto de Renda?</summary>
+        <p>
+          Não sobre o salário mensal retido na fonte. Desde janeiro de {ano}, a redução da Lei 15.270/2025 zera o imposto
+          mensal para quem tem rendimentos tributáveis de até {brl(ir.isencaoAte)}. Outros rendimentos entram em regras próprias
+          e podem aparecer na declaração anual.
+        </p>
+      </details>
+      <details class="faq">
+        <summary>O INSS é descontado sobre o salário todo?</summary>
+        <p>
+          Não. Cada alíquota se aplica só à parte do salário dentro da respectiva faixa, e o desconto máximo é o que
+          corresponde ao teto de {brl(inss.teto)}. Salários acima disso pagam o mesmo valor de INSS.
+        </p>
+      </details>
+      <details class="faq">
+        <summary>O que são dependentes no cálculo?</summary>
+        <p>
+          Dependentes, como filhos e cônjuge que atendem às regras da Receita Federal, diminuem a base de cálculo do
+          Imposto de Renda em {brl(ir.dependente)} por mês cada. Eles não alteram o INSS.
+        </p>
+      </details>
+      <details class="faq">
+        <summary>Essa calculadora serve para PJ ou MEI?</summary>
+        <p>
+          Não. Ela é para empregados com carteira assinada (CLT). Quem é PJ ou MEI tem outros tributos e custos, e o resultado
+          depende do regime da empresa.
+        </p>
+      </details>
+      <details class="faq">
+        <summary>Por que meu holerite mostra um valor um pouco diferente?</summary>
+        <p>
+          Pequenas diferenças vêm de arredondamentos, de benefícios que entram na base, de adicionais (como horas extras e
+          noturno), de descontos como plano de saúde com coparticipação e de regras da sua empresa.
+        </p>
+      </details>
+
+      <p class="muted small">
+        Tabelas conforme a legislação vigente em {ano} e atualizadas em {atualizadoEm}. Confira sempre os valores oficiais da
+        Receita Federal e do INSS.
+      </p>
+    </div>
+
+    <div class="card vazio" style="margin-top:3rem">
+      <h2 style="font-size:1.2rem">Procurando trabalho em casa?</h2>
+      <p class="muted">Veja as vagas home office abertas agora.</p>
+      <a class="btn btn--primary" href="/vagas/">Ver vagas recentes</a>
+    </div>
+  </article>
+</Layout>
+
+<script>
+  import { brl, calcularSalarioLiquido, lerReais } from '../../lib/salario';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const campos = ['bruto', 'dependentes', 'pensao', 'outros', 'vt'].map((id) => $<HTMLInputElement>(id));
+
+  function atualizar() {
+    const bruto = lerReais($<HTMLInputElement>('bruto').value);
+    const res = $('res');
+    const vazio = $('res-vazio');
+    if (bruto <= 0) {
+      res.hidden = true;
+      vazio.hidden = false;
+      return;
+    }
+    const r = calcularSalarioLiquido({
+      bruto,
+      dependentes: parseInt($<HTMLInputElement>('dependentes').value || '0', 10) || 0,
+      pensao: lerReais($<HTMLInputElement>('pensao').value),
+      outros: lerReais($<HTMLInputElement>('outros').value),
+      valeTransporte: $<HTMLInputElement>('vt').checked,
+    });
+    vazio.hidden = true;
+    res.hidden = false;
+    $('r-liquido').textContent = brl(r.liquido);
+    $('r-pct').textContent = `Os descontos somam ${r.percentualDescontado.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% do salário bruto.`;
+    $('r-bruto').textContent = brl(r.bruto);
+    $('r-inss').textContent = `- ${brl(r.inss)}`;
+    $('r-ir').textContent = r.ir > 0 ? `- ${brl(r.ir)}` : brl(0);
+    $('l-vt').hidden = r.vt <= 0;
+    $('r-vt').textContent = `- ${brl(r.vt)}`;
+    $('l-outros').hidden = r.outros <= 0;
+    $('r-outros').textContent = `- ${brl(r.outros)}`;
+    const partes = [
+      r.usouSimplificado ? 'No IR, foi usado o desconto simplificado.' : 'No IR, foram usadas as deduções legais (INSS e dependentes).',
+    ];
+    if (r.reducao > 0) partes.push(`Redução da Lei 15.270/2025 aplicada: ${brl(r.reducao)}.`);
+    $('r-nota').textContent = partes.join(' ');
+  }
+
+  campos.forEach((c) => {
+    c.addEventListener('input', atualizar);
+    c.addEventListener('change', atualizar);
+  });
+  atualizar();
+</script>
+
+<style>
+  .calc { margin-top: 1.5rem; display: grid; gap: 1.5rem; }
+  .calc__form { display: grid; gap: 0; }
+  .calc__check { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; font-weight: 500; }
+  .calc__check input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent-strong); }
+  .calc__res { background: var(--accent-soft); border-radius: var(--radius-sm); padding: 1.25rem; }
+  .calc__liquido-rotulo { margin: 0; font-weight: 600; color: var(--accent-hover); }
+  .calc__liquido { margin: 0.1rem 0 0.25rem; font-size: clamp(2rem, 7vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; color: var(--accent-hover); }
+  .calc__lista { margin: 1rem 0 0.5rem; display: grid; gap: 0.5rem; }
+  .calc__lista div { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgb(4 120 87 / 15%); }
+  .calc__lista div[hidden] { display: none; }
+  .calc__lista dt { color: var(--muted); }
+  .calc__lista dd { margin: 0; font-weight: 700; }
+  .tabela-rolavel { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+  .tabela { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .tabela th, .tabela td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+  .tabela th { background: #f3f4f6; font-weight: 700; }
+  .tabela tr:last-child td { border-bottom: 0; }
+  .faq { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 0.85rem 1.1rem; margin-bottom: 0.75rem; }
+  .faq summary { cursor: pointer; font-weight: 700; }
+  .faq p { margin: 0.6rem 0 0; }
+  @media (min-width: 720px) {
+    .calc { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+</style>
