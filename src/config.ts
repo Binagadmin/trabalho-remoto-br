@@ -4,6 +4,6 @@ export const site = {
     descricao:
         'Vagas de emprego 100% home office no Brasil, com objetivo, atividades, requisitos, salário e benefícios.',
           email: 'contato@trabalhoremotobr.com.br',
-            formspreeId: 'SEU_ID_FORMSPREE',
+            formspreeId: 'xqpqoyll',
             };
 export const VAGAS_POR_PAGINA = 10;
