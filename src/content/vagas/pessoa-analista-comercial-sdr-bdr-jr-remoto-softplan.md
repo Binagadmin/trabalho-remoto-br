@@ -29,6 +29,6 @@ beneficios: |-
   Seguro de vida
   Day off de aniversário
 link_candidatura: https://softplan.gupy.io/job/eyJqb2JJZCI6MTI5NzIxNDEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal
-data_publicacao: 2026-12-04
+data_publicacao: 2026-12-07
 data_expiracao: ''
 ---
