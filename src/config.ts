@@ -1,5 +1,6 @@
 // Dados gerais do site. Para mudar, troque só aqui: aparece no logo, títulos e páginas legais.
 export const site = {
+  adsenseClient: 'ca-pub-9825282698790393',
   nome: 'Trabalho Remoto BR',
   url: 'https://www.trabalhoremotobr.com.br',
     descricao:
