@@ -108,8 +108,8 @@ import Layout from '../layouts/Layout.astro';
           <div class="cv-dupla">
             <div class="campo"><label>Cargo</label><input data-c="cargo" type="text" /></div>
             <div class="campo"><label>Empresa</label><input data-c="empresa" type="text" /></div>
-            <div class="campo"><label>Início (mês/ano)</label><input data-c="inicio" type="text" placeholder="03/2022" /></div>
-            <div class="campo"><label>Saída (mês/ano)</label><input data-c="fim" type="text" placeholder="10/2025" /></div>
+            <div class="campo"><label>Início (mês/ano)</label><input data-c="inicio" type="text" inputmode="numeric" maxlength="7" placeholder="03/2022" /></div>
+            <div class="campo"><label>Saída (mês/ano)</label><input data-c="fim" type="text" inputmode="numeric" maxlength="7" placeholder="10/2025" /></div>
           </div>
           <div class="cv-check"><input data-c="atual" type="checkbox" /> <label>Trabalho aqui atualmente</label></div>
           <div class="campo"><label>O que você fazia (uma atividade por linha)</label><textarea data-c="atividades" rows="4" placeholder="Ex.: Atendia cerca de 40 clientes por dia por chat"></textarea></div>
@@ -121,7 +121,7 @@ import Layout from '../layouts/Layout.astro';
           <div class="campo"><label>Curso ou grau</label><input data-c="curso" type="text" placeholder="Ex.: Ensino médio completo" /></div>
           <div class="cv-dupla">
             <div class="campo"><label>Escola ou faculdade</label><input data-c="escola" type="text" /></div>
-            <div class="campo"><label>Conclusão</label><input data-c="conclusao" type="text" placeholder="Ex.: 2023 ou cursando" /></div>
+            <div class="campo"><label>Conclusão</label><input data-c="conclusao" type="text" placeholder="Ex.: 12/2023 ou cursando" /></div>
           </div>
         </div>
       </template>

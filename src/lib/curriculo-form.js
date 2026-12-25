@@ -18,6 +18,15 @@ const EXEMPLO = {
   idiomas: 'Inglês básico', estrutura: ['Computador próprio', 'Internet banda larga'], cor: '#047857',
 };
 
+/** Põe a barra sozinha em datas mês/ano: 03 vira 03/, 032022 vira 03/2022. Só o ano (2023) ou texto (cursando) ficam como estão. */
+function mascaraData(campo, apagando) {
+  const v = campo.value;
+  if (!/^[\d/]+$/.test(v) || campo.selectionStart !== v.length) return;
+  const n = v.replace(/\D/g, '').slice(0, 6);
+  if (!/^(0[1-9]|1[0-2])/.test(n)) return;
+  campo.value = n.length > 2 ? `${n.slice(0, 2)}/${n.slice(2)}` : n + (apagando ? '' : '/');
+}
+
 /** `baixar(bytes, nome)` pode ser trocado; por padrão usa o download do navegador. */
 export function iniciarCurriculo(raiz, { baixar = baixarNoNavegador } = {}) {
   const $ = (s) => raiz.querySelector(s);
@@ -119,7 +128,9 @@ export function iniciarCurriculo(raiz, { baixar = baixarNoNavegador } = {}) {
   }
 
   form.addEventListener('submit', (e) => e.preventDefault());
-  raiz.addEventListener('input', () => { avisar(''); numerar(); atualizar(); });
+  raiz.addEventListener('input', (e) => {
+    if (['inicio', 'fim', 'conclusao'].includes(e.target.dataset.c)) mascaraData(e.target, e.inputType?.startsWith('delete'));
+    avisar(''); numerar(); atualizar(); });
   raiz.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b) return;
