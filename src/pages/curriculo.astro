@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Gerador de currículo grátis em PDF"
+  description="Monte seu currículo para vagas home office e baixe em PDF na hora. Grátis, sem cadastro, e seus dados ficam só no seu aparelho."
+  semAnuncios
+>
+<!-- inicio-gerador -->
+  <article class="container secao">
+    <nav class="migalhas" aria-label="Você está em"><a href="/">Início</a> › Gerador de currículo</nav>
+    <h1>Gerador de currículo grátis</h1>
+    <p class="muted cv-intro">Preencha seus dados, veja o currículo se formando e baixe em PDF. Sem cadastro: o que você escreve fica só no seu aparelho.</p>
+
+    <div class="cv" data-cv>
+      <form class="cv-form" data-cv-form novalidate autocomplete="on">
+        <button type="button" class="btn btn--ghost cv-exemplo" data-cv-exemplo>Ver um exemplo preenchido</button>
+
+        <section class="card cv-bloco" aria-labelledby="cv-t1">
+          <h2 id="cv-t1">Seus dados</h2>
+          <div class="campo"><label for="cv-nome">Nome completo</label><input id="cv-nome" name="nome" type="text" autocomplete="name" /></div>
+          <div class="campo"><label for="cv-cargo">Vaga ou área que você busca</label><input id="cv-cargo" name="cargo" type="text" placeholder="Ex.: Assistente administrativo" /></div>
+          <div class="cv-dupla">
+            <div class="campo"><label for="cv-telefone">Telefone com DDD</label><input id="cv-telefone" name="telefone" type="tel" autocomplete="tel" /></div>
+            <div class="campo"><label for="cv-email">E-mail</label><input id="cv-email" name="email" type="email" autocomplete="email" /></div>
+            <div class="campo"><label for="cv-cidade">Cidade e estado</label><input id="cv-cidade" name="cidade" type="text" placeholder="Ex.: Recife, PE" /></div>
+            <div class="campo"><label for="cv-link">LinkedIn ou portfólio (opcional)</label><input id="cv-link" name="link" type="text" inputmode="url" /></div>
+          </div>
+          <p class="muted small cv-nota">Não coloque CPF, RG, endereço completo nem foto. Empresas sérias só pedem documentos na contratação.</p>
+        </section>
+
+        <section class="card cv-bloco" aria-labelledby="cv-t2">
+          <h2 id="cv-t2">Resumo profissional</h2>
+          <div class="campo">
+            <label for="cv-resumo">Quem é você, em 2 ou 3 linhas</label>
+            <textarea id="cv-resumo" name="resumo" rows="4" placeholder="Ex.: Profissional de atendimento com 3 anos de experiência em suporte por chat e telefone. Já trabalhei em home office."></textarea>
+          </div>
+        </section>
+
+        <section class="card cv-bloco" aria-labelledby="cv-t3">
+          <h2 id="cv-t3">Experiência</h2>
+          <p class="muted small">Comece pela mais recente. Primeiro emprego? Pode citar trabalho voluntário, bicos ou projetos.</p>
+          <div data-cv-lista="experiencias"></div>
+          <button type="button" class="btn btn--ghost" data-cv-mais="experiencias">Adicionar experiência</button>
+        </section>
+
+        <section class="card cv-bloco" aria-labelledby="cv-t4">
+          <h2 id="cv-t4">Formação e cursos</h2>
+          <div data-cv-lista="formacoes"></div>
+          <button type="button" class="btn btn--ghost" data-cv-mais="formacoes">Adicionar formação</button>
+          <div class="campo cv-espaco"><label for="cv-cursos">Cursos e certificados (um por linha)</label><textarea id="cv-cursos" name="cursos" rows="3" placeholder="Ex.: Excel intermediário, 40h (2025)"></textarea></div>
+          <div class="campo"><label for="cv-idiomas">Idiomas (um por linha)</label><textarea id="cv-idiomas" name="idiomas" rows="2" placeholder="Ex.: Inglês básico"></textarea></div>
+        </section>
+
+        <section class="card cv-bloco" aria-labelledby="cv-t5">
+          <h2 id="cv-t5">Habilidades</h2>
+          <p class="muted small">Toque só no que é verdade para você, ou escreva as suas.</p>
+          <div class="cv-chips">
+            <button type="button" data-cv-hab>Boa comunicação escrita</button>
+            <button type="button" data-cv-hab>Organização e cumprimento de prazos</button>
+            <button type="button" data-cv-hab>Autonomia no trabalho remoto</button>
+            <button type="button" data-cv-hab>Atendimento por chat e WhatsApp</button>
+            <button type="button" data-cv-hab>Excel ou Google Planilhas</button>
+            <button type="button" data-cv-hab>Zoom, Google Meet ou Teams</button>
+            <button type="button" data-cv-hab>Trello, Asana ou Notion</button>
+            <button type="button" data-cv-hab>Digitação rápida</button>
+          </div>
+          <div class="campo cv-espaco"><label for="cv-habilidades">Suas habilidades (uma por linha)</label><textarea id="cv-habilidades" name="habilidades" rows="4"></textarea></div>
+        </section>
+
+        <section class="card cv-bloco" aria-labelledby="cv-t6">
+          <h2 id="cv-t6">Estrutura para home office</h2>
+          <p class="muted small">Muitas vagas remotas pedem isso. Marque o que você tem.</p>
+          <label class="cv-check"><input type="checkbox" name="estrutura" value="Computador próprio" /> <span>Computador próprio</span></label>
+          <label class="cv-check"><input type="checkbox" name="estrutura" value="Internet banda larga" /> <span>Internet banda larga</span></label>
+          <label class="cv-check"><input type="checkbox" name="estrutura" value="Ambiente silencioso para trabalhar" /> <span>Ambiente silencioso para trabalhar</span></label>
+          <label class="cv-check"><input type="checkbox" name="estrutura" value="Fone de ouvido com microfone" /> <span>Fone de ouvido com microfone</span></label>
+        </section>
+      </form>
+
+      <section class="cv-lado" aria-labelledby="cv-t7" id="previa">
+        <div class="cv-lado__topo"><h2 id="cv-t7">Prévia</h2><span class="muted small" data-cv-paginas>1 página</span></div>
+        <fieldset class="cv-cores">
+          <legend class="sr-only">Cor do currículo</legend>
+          <label><input type="radio" name="cor" value="#047857" checked /><span style="background:#047857"></span>Verde</label>
+          <label><input type="radio" name="cor" value="#1d4ed8" /><span style="background:#1d4ed8"></span>Azul</label>
+          <label><input type="radio" name="cor" value="#1f2937" /><span style="background:#1f2937"></span>Preto</label>
+        </fieldset>
+        <div class="cv-folha" data-cv-previa></div>
+        <p class="aviso aviso--dica small" data-cv-longo hidden>Seu currículo passou de 2 páginas. Quem recruta lê rápido: deixe o que mais combina com a vaga.</p>
+        <label class="cv-check"><input type="checkbox" data-cv-guardar /> <span>Guardar neste aparelho para editar depois <span class="muted">(não marque em computador compartilhado)</span></span></label>
+        <button type="button" class="cv-apagar" data-cv-apagar>Apagar tudo</button>
+      </section>
+
+      <div class="cv-barra">
+        <p class="cv-msg small" data-cv-msg role="status"></p>
+        <div class="cv-barra__botoes">
+          <a class="btn btn--ghost cv-ver" href="#previa">Ver prévia</a>
+          <button type="button" class="btn btn--ghost" data-cv-enviar hidden>Enviar</button>
+          <button type="button" class="btn btn--primary" data-cv-baixar>Baixar PDF</button>
+        </div>
+      </div>
+
+      <template data-cv-modelo="experiencias">
+        <div class="cv-item">
+          <div class="cv-item__topo"><h3 data-cv-num>Experiência</h3><button type="button" class="cv-tirar" data-cv-tirar>Remover</button></div>
+          <div class="cv-dupla">
+            <div class="campo"><label>Cargo</label><input data-c="cargo" type="text" /></div>
+            <div class="campo"><label>Empresa</label><input data-c="empresa" type="text" /></div>
+            <div class="campo"><label>Início (mês/ano)</label><input data-c="inicio" type="text" placeholder="03/2022" /></div>
+            <div class="campo"><label>Saída (mês/ano)</label><input data-c="fim" type="text" placeholder="10/2025" /></div>
+          </div>
+          <div class="cv-check"><input data-c="atual" type="checkbox" /> <label>Trabalho aqui atualmente</label></div>
+          <div class="campo"><label>O que você fazia (uma atividade por linha)</label><textarea data-c="atividades" rows="4" placeholder="Ex.: Atendia cerca de 40 clientes por dia por chat"></textarea></div>
+        </div>
+      </template>
+      <template data-cv-modelo="formacoes">
+        <div class="cv-item">
+          <div class="cv-item__topo"><h3 data-cv-num>Formação</h3><button type="button" class="cv-tirar" data-cv-tirar>Remover</button></div>
+          <div class="campo"><label>Curso ou grau</label><input data-c="curso" type="text" placeholder="Ex.: Ensino médio completo" /></div>
+          <div class="cv-dupla">
+            <div class="campo"><label>Escola ou faculdade</label><input data-c="escola" type="text" /></div>
+            <div class="campo"><label>Conclusão</label><input data-c="conclusao" type="text" placeholder="Ex.: 2023 ou cursando" /></div>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <div class="prose cv-texto">
+      <h2>Como fazer um bom currículo para home office</h2>
+      <ul>
+        <li><strong>Adapte a cada vaga.</strong> Use no resumo e nas habilidades as palavras que aparecem no anúncio, desde que sejam verdade.</li>
+        <li><strong>Mostre resultado.</strong> "Atendia 40 clientes por dia" diz mais do que "responsável por atendimento".</li>
+        <li><strong>Seja breve.</strong> Uma página costuma bastar para quem tem até 5 anos de experiência.</li>
+        <li><strong>Diga que você está pronto para o remoto.</strong> Conte se já trabalhou de casa e que estrutura você tem.</li>
+      </ul>
+      <p>Veja também: <a href="/dicas/como-montar-curriculo-para-vaga-home-office/">como montar um currículo para vagas home office</a>.</p>
+      <h2>Perguntas frequentes</h2>
+      <details class="cv-faq"><summary>O gerador é grátis mesmo?</summary><p>Sim. Você pode criar e baixar quantos currículos quiser, sem cadastro e sem marca d'água.</p></details>
+      <details class="cv-faq"><summary>Meus dados ficam guardados no site?</summary><p>Não. O currículo é montado dentro do seu navegador e nada do que você escreve é enviado para nós. Se você marcar "Guardar neste aparelho", o rascunho fica salvo só nele, e o botão "Apagar tudo" remove.</p></details>
+      <details class="cv-faq"><summary>O PDF não baixou. O que eu faço?</summary><p>Isso pode acontecer quando a página é aberta dentro de outro aplicativo, como Instagram, Facebook ou TikTok. Abra o site no Chrome ou no Safari e tente de novo.</p></details>
+    </div>
+
+    <div class="card vazio cv-fim">
+      <h2>Currículo pronto?</h2>
+      <p class="muted">Veja as vagas home office abertas agora.</p>
+      <a class="btn btn--primary" href="/vagas/">Ver vagas recentes</a>
+    </div>
+  </article>
+<!-- fim-gerador -->
+</Layout>
+
+<script>
+  // @ts-ignore: arquivo em JavaScript puro
+  import { iniciarCurriculo } from '../lib/curriculo-form.js';
+  const raiz = document.querySelector('[data-cv]');
+  if (raiz) iniciarCurriculo(raiz);
+</script>
+
+<style is:global>
+  .cv-intro { max-width: 640px; font-size: 1.05rem; }
+  .cv { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+  .cv > * { min-width: 0; }
+  .cv-form { display: grid; gap: 1.25rem; }
+  .cv-exemplo { justify-self: start; }
+  .cv-bloco h2, .cv-fim h2 { font-size: 1.2rem; }
+  .cv .campo textarea { min-height: 0; }
+  .cv .campo input:disabled { background: #f3f4f6; color: var(--muted); }
+  .cv-dupla { display: grid; gap: 0 1rem; align-items: end; }
+  @media (min-width: 520px) { .cv-dupla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cv-nota { margin: 0; }
+  .cv-espaco { margin-top: 1.25rem; }
+  .cv-item { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1rem; }
+  .cv-item__topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+  .cv-item__topo h3 { margin: 0; }
+  .cv-tirar, .cv-apagar { background: none; border: 0; font: inherit; font-size: 0.9rem; color: #b42318; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0 0.25rem; }
+  .cv-apagar { justify-self: start; }
+  .cv-check { display: flex; align-items: center; gap: 0.65rem; min-height: 44px; cursor: pointer; }
+  .cv-check input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--accent-strong); }
+  .cv-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .cv-chips button { font: inherit; font-size: 0.92rem; min-height: 44px; padding: 0.4rem 1rem; border-radius: 999px; border: 1px solid #d1d5db; background: var(--surface); color: var(--text); cursor: pointer; text-align: left; }
+  .cv-chips button[aria-pressed='true'] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+  .cv-lado { display: grid; gap: 0.75rem; align-content: start; scroll-margin-top: calc(var(--header-h) + 16px); }
+  .cv-lado__topo { display: flex; justify-content: space-between; align-items: baseline; }
+  .cv-lado__topo h2 { margin: 0; font-size: 1.2rem; }
+  .cv-lado .aviso { margin: 0; }
+  .cv-cores { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; border: 0; margin: 0; padding: 0; }
+  .cv-cores label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; cursor: pointer; }
+  .cv-cores input { position: absolute; opacity: 0; }
+  .cv-cores span { width: 26px; height: 26px; border-radius: 50%; }
+  .cv-cores input:checked + span { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+  .cv-cores input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 6px; }
+  .cv-folha { display: grid; gap: 0.75rem; }
+  .cv-folha svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); font-family: Helvetica, Arial, 'Liberation Sans', Roboto, sans-serif; }
+  .cv-barra { position: sticky; bottom: 0; z-index: 20; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -4px 16px rgb(16 24 40 / 8%); padding: 0.75rem 1rem; }
+  .cv-barra__botoes { display: flex; gap: 0.5rem; justify-content: flex-end; }
+  .cv-barra .btn { padding: 0.7rem 1.1rem; white-space: nowrap; }
+  .cv-msg { margin: 0 0 0.5rem; color: var(--accent-hover); font-weight: 600; }
+  .cv-msg:empty { display: none; }
+  .cv-msg--erro { color: #b42318; }
+  .cv-texto { max-width: 760px; margin-top: 3rem; }
+  .cv-faq { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: 0.85rem 1.1rem; margin-bottom: 0.75rem; }
+  .cv-faq summary { cursor: pointer; font-weight: 700; }
+  .cv-faq p { margin: 0.6rem 0 0; }
+  .cv-fim { margin-top: 3rem; max-width: 760px; }
+  @media (max-width: 420px) { .cv-barra__botoes .btn { flex: 1; padding-inline: 0.6rem; font-size: 0.95rem; } }
+  @media (min-width: 900px) {
+    .cv { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 2rem; }
+    .cv-lado { position: sticky; top: calc(var(--header-h) + 16px); align-self: start; max-height: calc(100vh - var(--header-h) - 110px); overflow-y: auto; padding: 4px; }
+    .cv-barra { grid-column: 1 / -1; }
+    .cv-ver { display: none; }
+  }
+</style>

@@ -15,9 +15,11 @@ interface Props {
   /** Dados estruturados (JSON-LD) desta página. */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   ogType?: 'website' | 'article';
+  /** Não carrega o script do AdSense nesta página (ex.: gerador de currículo). */
+  semAnuncios?: boolean;
 }
 
-const { title, description, home = false, noindex = false, jsonLd, ogType = 'website' } = Astro.props;
+const { title, description, home = false, noindex = false, jsonLd, ogType = 'website', semAnuncios = false } = Astro.props;
 
 const titulo = home ? `${site.nome} | ${site.slogan}` : `${title} | ${site.nome}`;
 const canonical = `${site.url}${Astro.url.pathname}`;
@@ -55,7 +57,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       preenchido em src/config.ts. Ele também serve para o Google verificar seu site.
     -->
     {
-      site.adsenseClient && (
+      site.adsenseClient && !semAnuncios && (
         <>
           <meta name="google-adsense-account" content={site.adsenseClient} />
           <script
