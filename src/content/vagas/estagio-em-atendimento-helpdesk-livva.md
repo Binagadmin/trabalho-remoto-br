@@ -20,6 +20,6 @@ salario_max: 1000
 salario_periodo: MONTH
 beneficios: Auxílio home office de R$ 200
 link_candidatura: https://livva.vagas.solides.com.br/vaga/971138
-data_publicacao: 2027-01-02
+data_publicacao: 2026-12-31
 data_expiracao: ''
 ---

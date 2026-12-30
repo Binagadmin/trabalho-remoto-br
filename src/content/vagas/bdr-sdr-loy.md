@@ -25,6 +25,6 @@ beneficios: |-
   Wellhub
   Atendimento psicológico e nutricional pela Conexa
 link_candidatura: https://loylegal.vagas.solides.com.br/vaga/971243
-data_publicacao: 2027-01-03
+data_publicacao: 2027-01-01
 data_expiracao: ''
 ---

@@ -31,6 +31,6 @@ beneficios: |-
   Wellhub
   Plano de carreira
 link_candidatura: https://a6contabilidade.vagas.solides.com.br/vaga/971374
-data_publicacao: 2027-01-03
+data_publicacao: 2027-01-01
 data_expiracao: ''
 ---

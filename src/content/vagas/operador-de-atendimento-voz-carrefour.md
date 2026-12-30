@@ -27,6 +27,6 @@ beneficios: |-
   Seguro de vida
   Plano de carreira
 link_candidatura: https://carrefour.pandape.infojobs.com.br/Detail/3957273
-data_publicacao: 2027-01-01
+data_publicacao: 2026-12-30
 data_expiracao: ''
 ---

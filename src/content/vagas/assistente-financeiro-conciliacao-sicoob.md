@@ -29,6 +29,6 @@ beneficios: |-
   Seguro de vida
   Folga de fim de ano
 link_candidatura: https://sicoob.empregare.com/pt-br/vaga-assistente-financeiro-conciliacao_191328
-data_publicacao: 2026-12-31
+data_publicacao: 2026-12-30
 data_expiracao: 2027-01-10
 ---

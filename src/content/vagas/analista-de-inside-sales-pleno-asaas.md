@@ -21,6 +21,6 @@ salario_max: null
 salario_periodo: MONTH
 beneficios: ''
 link_candidatura: https://asaas.gupy.io/jobs/13040777
-data_publicacao: 2027-01-04
+data_publicacao: 2027-01-02
 data_expiracao: ''
 ---

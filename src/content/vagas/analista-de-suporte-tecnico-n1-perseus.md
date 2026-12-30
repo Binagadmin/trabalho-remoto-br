@@ -29,6 +29,6 @@ beneficios: |-
   TotalPass
   Clube de vantagens
 link_candidatura: https://perseus.vagas.solides.com.br/vaga/970951
-data_publicacao: 2027-01-02
+data_publicacao: 2026-12-31
 data_expiracao: ''
 ---

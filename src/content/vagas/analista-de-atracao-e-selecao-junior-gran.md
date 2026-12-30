@@ -30,6 +30,6 @@ beneficios: |-
   Seguro de vida
   Folga no aniversário
 link_candidatura: https://vemsergran.gupy.io/jobs/13048038
-data_publicacao: 2026-12-31
+data_publicacao: 2026-12-30
 data_expiracao: 2027-01-11
 ---
